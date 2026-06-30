@@ -1,0 +1,362 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #d5dae1;
+  --text: #727382;
+  --icon: #292d32;
+  --tick: #bdc4ce;
+  --accent: #d38900;
+  --font: "Satoshi", system-ui, sans-serif;
+
+  --hl-x: 0px;
+  --hl-y: 7px;
+  --dk-x: 0px;
+  --dk-y: -5px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  font-family: var(--font);
+}
+
+.brightness-overlay {
+  position: fixed;
+  inset: 0;
+  background: #1a1d24;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.08s linear;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* Frame 190 — full-viewport background */
+.panel {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.panel__inner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1059px;
+  height: 597px;
+  transform: translate(-50%, -50%);
+}
+
+.neo-btn {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--icon);
+  transition: box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.neo-btn svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+/* ── Frame 190 default: raised / extruded ── */
+.neo-btn--square {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  box-shadow:
+    var(--hl-x) var(--hl-y) 6.8px rgba(252, 252, 252, 0.23),
+    var(--dk-x) var(--dk-y) 10.1px rgba(0, 0, 0, 0.2);
+}
+
+.neo-btn--large {
+  position: absolute;
+  left: 137px;
+  top: 336px;
+  width: 182px;
+  height: 180px;
+  border-radius: 15px;
+  box-shadow:
+    var(--hl-x) var(--hl-y) 13.4px rgba(255, 255, 255, 0.25),
+    var(--dk-x) var(--dk-y) 17.9px -3px rgba(0, 0, 0, 0.25);
+}
+
+.neo-btn--large svg {
+  width: 53px;
+  height: 53px;
+}
+
+.neo-btn--circle {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow:
+    var(--hl-x) var(--hl-y) 9.6px rgba(255, 255, 255, 0.25),
+    var(--dk-x) var(--dk-y) 12.2px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Frame 182 active: inset / pressed + color ── */
+.neo-btn--square.is-active {
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 7.7px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 12.1px rgba(0, 0, 0, 0.25);
+}
+
+.neo-btn--large.is-active {
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 9px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 16.5px 3px rgba(0, 0, 0, 0.25);
+}
+
+.neo-btn--circle.is-active:nth-child(1) {
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 4.6px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 9.6px rgba(0, 0, 0, 0.25);
+}
+
+.neo-btn--circle.is-active:nth-child(2) {
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 5.2px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 11.5px rgba(0, 0, 0, 0.25);
+}
+
+.neo-btn--circle.is-active:nth-child(3) {
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 4.9px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 9.2px rgba(0, 0, 0, 0.25);
+}
+
+/* Icon colors only when active (Frame 182) */
+.neo-btn.is-active .icon--home { color: #ca0003; }
+.neo-btn.is-active .icon--cloud { color: #0071ff; }
+.neo-btn.is-active .icon--wifi { color: #d38900; }
+.neo-btn.is-active .icon--flash { color: #15ff00; }
+.neo-btn.is-active .icon--ghost { color: #00ff37; }
+.neo-btn.is-active .icon--glass { color: #cd6c17; }
+.neo-btn.is-active .icon--coffee { color: #c80050; }
+
+.icon--flash path {
+  fill: none;
+}
+
+.neo-btn.is-active .icon--flash path {
+  fill: currentColor;
+}
+
+/* Left grid — Frame 183 */
+.button-grid {
+  position: absolute;
+  left: 137px;
+  top: 93px;
+  width: 182px;
+  height: 206px;
+}
+
+.button-grid .neo-btn:nth-child(1) { left: 0; top: 0; }
+.button-grid .neo-btn:nth-child(2) { left: 114px; top: 0; }
+.button-grid .neo-btn:nth-child(3) { left: 0; top: 138px; }
+.button-grid .neo-btn:nth-child(4) { left: 114px; top: 138px; }
+
+/* Mode buttons — Frame 189 */
+.mode-buttons {
+  position: absolute;
+  left: 456px;
+  top: 144px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  width: 288px;
+  height: 56px;
+}
+
+/* Shadow dial — Ellipse 11 */
+.dial-wrap {
+  position: absolute;
+  left: 485px;
+  top: 287px;
+  width: 227px;
+}
+
+.dial {
+  position: relative;
+  width: 227px;
+  height: 227px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow:
+    var(--hl-x) var(--hl-y) 13.6px rgba(255, 255, 255, 0.25),
+    var(--dk-x) var(--dk-y) 26.1px rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.dial__indicator {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 5px;
+  height: 22.5px;
+  margin-left: -2.5px;
+  background: var(--accent);
+  border-radius: 3px;
+  transform-origin: center 95.5px;
+  transform: rotate(0deg);
+  pointer-events: none;
+}
+
+.dial__value {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 27px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.label--shadow {
+  position: absolute;
+  left: 66px;
+  top: 244px;
+  width: 95px;
+}
+
+/* Brightness slider — Frame 180 */
+.slider-wrap {
+  position: absolute;
+  left: 875px;
+  top: 77px;
+  width: 68px;
+}
+
+.slider-track {
+  position: relative;
+  width: 68px;
+  height: 422px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 13.4px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 13.2px rgba(0, 0, 0, 0.15);
+}
+
+.slider-ticks {
+  position: absolute;
+  left: 10px;
+  top: 103px;
+  width: 45px;
+  height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  pointer-events: none;
+}
+
+.slider-ticks span {
+  display: block;
+  width: 40px;
+  height: 0;
+  border-top: 3px solid var(--tick);
+}
+
+.slider-handle {
+  position: absolute;
+  left: 2px;
+  top: 0;
+  width: 64px;
+  height: 68px;
+  border-radius: 16px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 10px;
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow 0.15s ease;
+  box-shadow:
+    var(--hl-x) var(--hl-y) 6.8px rgba(252, 252, 252, 0.23),
+    var(--dk-x) var(--dk-y) 10.1px rgba(0, 0, 0, 0.2);
+}
+
+.slider-handle.is-dragging,
+.slider-handle:active {
+  cursor: grabbing;
+  box-shadow:
+    inset var(--hl-x) var(--hl-y) 7.7px rgba(255, 255, 255, 0.25),
+    inset var(--dk-x) var(--dk-y) 12.1px rgba(0, 0, 0, 0.25);
+}
+
+.slider-handle span {
+  display: block;
+  width: 33px;
+  height: 0;
+  border-top: 3px solid var(--tick);
+}
+
+.label--brightness {
+  position: absolute;
+  left: 3px;
+  top: 436px;
+  width: 61px;
+}
+
+@media (max-width: 1130px), (max-height: 650px) {
+  .panel__inner {
+    transform: translate(-50%, -50%) scale(min(calc(100vw / 1059), calc(100vh / 597)));
+  }
+}
